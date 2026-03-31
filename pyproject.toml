@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.backends.legacy:build"
+
+[project]
+name = "frecli"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["click", "rich", "textual"]
+
+[project.scripts]
+frecli = "frecli.cli:cli"
