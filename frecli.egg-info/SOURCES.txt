@@ -1,0 +1,11 @@
+pyproject.toml
+frecli/__init__.py
+frecli/cli.py
+frecli/db.py
+frecli/display.py
+frecli.egg-info/PKG-INFO
+frecli.egg-info/SOURCES.txt
+frecli.egg-info/dependency_links.txt
+frecli.egg-info/entry_points.txt
+frecli.egg-info/requires.txt
+frecli.egg-info/top_level.txt

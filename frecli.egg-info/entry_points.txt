@@ -1,0 +1,2 @@
+[console_scripts]
+frecli = frecli.cli:cli

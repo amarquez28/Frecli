@@ -1,6 +1,6 @@
 [build-system]
 requires = ["setuptools"]
-build-backend = "setuptools.backends.legacy:build"
+build-backend = "setuptools.build_meta"
 
 [project]
 name = "frecli"
@@ -10,3 +10,5 @@ dependencies = ["click", "rich", "textual"]
 
 [project.scripts]
 frecli = "frecli.cli:cli"
+[tool.setuptools]
+packages = ["frecli"]
