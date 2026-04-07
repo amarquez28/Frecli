@@ -4,14 +4,26 @@ A passive zsh command frequency tracker. Logs every command you run to a local S
 
 ## Install
 
+### Homebrew (recommended)
+
+```bash
+brew install amarquez28/tap/frecli
+```
+
+Then add this to your `~/.zshrc`:
+
+```bash
+source $(brew --prefix)/share/frecli_hook.zsh
+```
+
+### Manual
+
 ```bash
 git clone https://github.com/amarquez28/Frecli.git
 cd Frecli
 ./install.sh
 source ~/.zshrc
 ```
-
-That's it. The install script sets up a virtual environment, installs dependencies, and configures your shell automatically.
 
 **Requirements:** Python 3.11+ and zsh.
 
