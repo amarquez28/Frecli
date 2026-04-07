@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "frecli"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["click", "rich", "textual"]
+dependencies = ["click", "rich", "questionary"]
 
 [project.scripts]
 frecli = "frecli.cli:cli"

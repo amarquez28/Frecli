@@ -1,7 +1,0 @@
-Metadata-Version: 2.4
-Name: frecli
-Version: 0.1.0
-Requires-Python: >=3.11
-Requires-Dist: click
-Requires-Dist: rich
-Requires-Dist: textual
