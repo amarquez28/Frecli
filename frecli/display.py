@@ -1,5 +1,11 @@
 from rich.console import Console
 from rich.table import Table
+import questionary
+import subprocess
+
+custom_style = questionary.Style([
+    ("highlighted", "fg:green bold"),
+])
 
 def build_table(commands):
     table = Table(title="Frecli History")
@@ -13,3 +19,16 @@ def build_table(commands):
 def display_commands(commands):
     console = Console()
     console.print(build_table(commands))
+    
+def handle_user_choice(commands):
+
+    choice = questionary.select(
+        "Select a command to run:",
+        choices = [str(command) for command, count in commands],
+        style=custom_style
+    ).ask()
+    
+    if choice is not None:
+        subprocess.run(choice, shell=True)
+    else:
+        pass
