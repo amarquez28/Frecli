@@ -8,15 +8,14 @@ IGNORE_LIST = Path.home() / ".config" / "frecli" / "ignore"
 
 def init_db():
     try:
-        if not DB_PATH.parent.exists():
-            DB_PATH.parent.mkdir(parents=True)
+        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        IGNORE_LIST.parent.mkdir(parents=True, exist_ok=True)
         if not IGNORE_LIST.exists():
-            IGNORE_LIST.parent.mkdir(parents=True, exist_ok=True)
             IGNORE_LIST.touch()
         with sqlite3.connect(DB_PATH) as con:
             cur = con.cursor()
             cur.execute("CREATE TABLE IF NOT EXISTS commands (id INTEGER PRIMARY KEY, command TEXT, timestamp TEXT)")
-    except sqlite3.Error as e:
+    except (sqlite3.Error, OSError) as e:
         print(f"Error initializing database: {e}")
         
 def load_ignore_list():
