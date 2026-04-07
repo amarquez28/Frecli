@@ -1,4 +1,4 @@
-import subprocess
+import os
 
 import questionary
 from rich.console import Console
@@ -27,14 +27,17 @@ def display_commands(commands):
 
 
 def handle_user_choice(commands):
-
-    choice = questionary.select(
-        "Select a command to run:",
-        choices=[str(command) for command, count in commands],
-        style=custom_style,
-    ).ask()
-
-    if choice is not None:
-        subprocess.run(["zsh", "-ic", choice])
-    else:
+    choice_file = "/tmp/frecli_choice"
+    # Clean up any previous choice
+    if os.path.exists(choice_file):
+        os.remove(choice_file)
+    try:
+        choice = questionary.select(
+            "Select a command to run:",
+            choices=[str(command) for command, count in commands],
+            style=custom_style,
+        ).unsafe_ask()
+        with open(choice_file, "w") as f:
+            f.write(choice)
+    except KeyboardInterrupt:
         pass
