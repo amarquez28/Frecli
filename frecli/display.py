@@ -32,11 +32,17 @@ def handle_user_choice(commands):
     if os.path.exists(choice_file):
         os.remove(choice_file)
     try:
-        choice = questionary.select(
+        question = questionary.select(
             "Select a command to run:",
             choices=[str(command) for command, count in commands],
             style=custom_style,
-        ).unsafe_ask()
+        )
+        # Add Escape key binding to exit the selector
+        @question.application.key_bindings.add("escape", eager=True)
+        def handle_escape(event):
+            event.app.exit(exception=KeyboardInterrupt("escape"))
+
+        choice = question.unsafe_ask()
         with open(choice_file, "w") as f:
             f.write(choice)
     except KeyboardInterrupt:
