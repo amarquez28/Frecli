@@ -1,44 +1,37 @@
 # frecli
 
-A passive zsh command frequency tracker. Logs every command you run to a local SQLite database via a zsh `preexec` hook, then lets you query your most-used commands through a clean CLI.
+A passive zsh command frequency tracker. Logs every command you run to a local SQLite database via a zsh `preexec` hook, then lets you query and re-run your most-used commands through an interactive CLI.
 
 ## Install
 
 ```bash
-git clone https://github.com/yourusername/frecli.git
-cd frecli
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -e .
-```
-
-## Setup
-
-Add this line to your `~/.zshrc` to enable automatic command logging:
-
-```bash
-source /path/to/frecli/scripts/hook.zsh
-```
-
-Then reload your shell:
-
-```bash
+git clone https://github.com/amarquez28/Frecli.git
+cd Frecli
+./install.sh
 source ~/.zshrc
 ```
+
+That's it. The install script sets up a virtual environment, installs dependencies, and configures your shell automatically.
+
+**Requirements:** Python 3.11+ and zsh.
 
 ## Usage
 
 ```bash
+# Open the interactive command selector — pick a command and run it
+fr
+
 # View your most frequently used commands (default: top 10)
 frecli stats
-
-# Manually log a command
-frecli log "git status"
 
 # Prune old entries (default: older than 90 days)
 frecli prune
 frecli prune --older-than 30
 ```
+
+### The `fr` command
+
+Type `fr` to open an interactive selector with your most frequently used commands. Use arrow keys to navigate, Enter to run, or Escape to cancel.
 
 ## Ignore List
 
@@ -53,6 +46,10 @@ ssh
 
 Any command that starts with a listed prefix will be skipped.
 
+## How It Works
+
+frecli hooks into your shell via zsh's `preexec` and `precmd` functions. Every command you run is passively logged to a local SQLite database — only successful commands are tracked. No data leaves your machine.
+
 ## Storage
 
 - Database: `~/.local/share/frecli/history.db`
@@ -64,7 +61,8 @@ Any command that starts with a listed prefix will be skipped.
 - SQLite (stdlib `sqlite3`)
 - [Click](https://click.palletsprojects.com/) — CLI framework
 - [Rich](https://rich.readthedocs.io/) — terminal table output
-- zsh `preexec` hook — passive command capture
+- [Questionary](https://questionary.readthedocs.io/) — interactive command selector
+- zsh `preexec`/`precmd` hooks — passive command capture
 
 ## License
 

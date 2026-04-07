@@ -2,7 +2,7 @@ autoload -Uz add-zsh-hook
 add-zsh-hook preexec frecli_preexec
 add-zsh-hook precmd frecli_precmd
 
-_FRECLI_BIN="/Users/alexmarquez/development/frecli/.venv/bin/frecli"
+_FRECLI_BIN="__FRECLI_BIN_PATH__"
 _frecli_cmd=""
 
 frecli_preexec() {
